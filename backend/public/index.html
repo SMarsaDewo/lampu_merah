@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lampu Lalu Lintas</title>
+
+    <style>
+
+        body {
+            font-family: "Poppins", sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+        }
+
+        h1 {
+            margin-bottom: 30px;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        .traffic-light {
+            width: 100px;
+            background: #222;
+            border-radius: 20px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            align-items: center;
+            height: 260px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+        }
+
+        .light {
+            width: 60px;
+            height: 60px;
+            background: #444;
+            border-radius: 50%;
+            transition: background 0.5s, box-shadow 0.5s;
+        }
+
+        .light.active.red {
+            background: red;
+            box-shadow: 0 0 25px red;
+        }
+
+        .light.active.yellow {
+            background: yellow;
+            box-shadow: 0 0 25px yellow;
+        }
+
+        .light.active.green {
+            background: limegreen;
+            box-shadow: 0 0 25px limegreen;
+        }
+    </style>
+</head>
+<body>
+<h1>Lampu Lalu Lintas Modern 🚦</h1>
+
+<div class="traffic-light">
+    <div class="light red"></div>
+    <div class="light yellow"></div>
+    <div class="light green"></div>
+</div>
+
+<script>
+    const lights = document.querySelectorAll(".light");
+    let index = 0;
+
+    function changeLight() {
+
+        lights.forEach(light => light.classList.remove("active"));
+
+
+        lights[index].classList.add("active");
+
+        index = (index + 1) % lights.length;
+    }
+
+
+    changeLight();
+    setInterval(changeLight, 2000);
+
+</script>
+</body>
+</html>
